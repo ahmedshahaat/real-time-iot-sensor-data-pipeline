@@ -1,10 +1,7 @@
-import os
 from datetime import datetime, timezone
 
 from airflow.sdk import dag
 from airflow.providers.standard.operators.bash import BashOperator
-from airflow.providers.docker.operators.docker import DockerOperator
-from docker.types import Mount
 
 
 @dag(
@@ -34,23 +31,9 @@ def iot_hdf5_to_kafka():
         bash_command="sleep 60",
     )
 
-    build_windowed_kpis = DockerOperator(
+    build_windowed_kpis = BashOperator(
         task_id="build_gold_windowed_kpis",
-        image="apache/spark:4.3.0-scala2.13-java17-python3-ubuntu",
-        command=["/opt/spark/bin/spark-submit", "src/batch/build_gold_windowed_kpis.py"],
-        docker_url="unix:///var/run/docker.sock",
-        network_mode="airflow_default",
-        working_dir="/opt/spark/work-dir",
-        mounts=[
-            Mount(
-                source=os.environ["IOT_PROJECT_ROOT"],
-                target="/opt/spark/work-dir",
-                type="bind",
-            )
-        ],
-        mount_tmp_dir=False,
-        auto_remove="success",
-        do_xcom_push=False,
+        bash_command="python /opt/iot-pipeline/src/batch/build_gold_windowed_kpis.py",
     )
 
     replay >> wait_for_spark >> build_windowed_kpis

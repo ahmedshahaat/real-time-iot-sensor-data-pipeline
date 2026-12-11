@@ -27,4 +27,4 @@ flowchart LR
 - **Airflow:** runs the HDF5 replay, allows time for Spark streaming to consume it, then rebuilds the windowed KPI output.
 - **Superset:** reads the Parquet KPI files through DuckDB.
 
-The current Airflow DAG is manually triggered and uses a 60-second wait before rebuilding Gold windowed output. Each trigger replays the full configured journey and creates a new `replay_id`.
+The current Airflow DAG is manually triggered and uses a 60-second wait before rebuilding Gold windowed output. The batch KPI task runs with PySpark inside the Airflow worker so it can use the same mounted project files on Windows Docker Desktop without a host-specific Docker socket path. Each trigger replays the full configured journey and creates a new `replay_id`.
