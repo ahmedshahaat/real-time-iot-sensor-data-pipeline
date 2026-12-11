@@ -89,7 +89,7 @@ python -m venv .venv
    FROM read_parquet('/app/iot-data/native_final_clean/gold_windowed/*.parquet');
    ```
 
-The dashboard and database connection are stored in Superset's metadata database volume, not in this code repository. Export the dashboard from Superset if it needs to be migrated to a different Superset instance.
+The project dashboard, its three charts, the DuckDB dataset, and database definition are exported in [exports/superset/iot_railway_track_monitoring.zip](exports/superset/iot_railway_track_monitoring.zip). Import that archive into a Superset instance with DuckDB support and the Parquet data mount configured. Superset users, query history, and other metadata remain in the local metadata database and are not part of this export.
 
 ## Stop the services
 
