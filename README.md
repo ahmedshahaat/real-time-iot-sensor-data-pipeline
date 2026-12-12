@@ -42,7 +42,7 @@ Local secrets, generated data, checkpoints, logs, Python environments, and the d
 - The default HDF5 journey sample is included at `dataset/OnboardEU/Y617_3285050.h5`
 - Enough free disk space for the Docker images, Parquet output, and checkpoints
 
-The included sample comes from the OnboardEU dataset by DLR, AIT, and i4M, licensed under CC BY 4.0; the sample is unchanged. See `dataset/OnboardEU/license.txt` and the [Zenodo record](https://doi.org/10.5281/zenodo.16980643). The full record contains 25 HDF5 journeys (about 10.9 GB); the included sample is enough to run this project's default DAG. Dataset metadata is in `dataset/OnboardEU/`.
+Download the complete OnboardEU dataset (25 HDF5 journeys, about 10.9 GB) from the [official Zenodo record](https://zenodo.org/records/16980643). This repository includes the default journey sample at dataset/OnboardEU/Y617_3285050.h5, which is enough to run the default DAG. The sample is unchanged and the dataset is licensed under CC BY 4.0; see dataset/OnboardEU/license.txt for attribution and dataset/OnboardEU/ for metadata.
 
 If you download another journey, place it in this layout:
 
