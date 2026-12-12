@@ -39,10 +39,12 @@ Local secrets, generated data, checkpoints, logs, Python environments, and the d
 
 - Docker Desktop using the Linux container engine
 - Git for Windows
-- The HDF5 input file `Y617_3285050.h5` (the data file is intentionally not stored in GitHub)
+- The default HDF5 journey sample is included at `dataset/OnboardEU/Y617_3285050.h5`
 - Enough free disk space for the Docker images, Parquet output, and checkpoints
 
-Copy the HDF5 file to this layout on the computer:
+The included sample comes from the OnboardEU dataset by DLR, AIT, and i4M, licensed under CC BY 4.0; the sample is unchanged. See `dataset/OnboardEU/license.txt` and the [Zenodo record](https://doi.org/10.5281/zenodo.16980643). The full record contains 25 HDF5 journeys (about 10.9 GB); the included sample is enough to run this project's default DAG. Dataset metadata is in `dataset/OnboardEU/`.
+
+If you download another journey, place it in this layout:
 
 ```text
 <your data folder>\OnboardEU\Y617_3285050.h5
@@ -58,10 +60,10 @@ Clone this repository, open PowerShell in its folder, and run:
 git clone https://github.com/ahmedshahaat/real-time-iot-sensor-data-pipeline.git
 Set-Location .\real-time-iot-sensor-data-pipeline
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
-.\scripts\start-project.ps1 -DataRoot "D:\IOT Sensor"
+.\scripts\start-project.ps1
 ```
 
-Replace the example path with the folder that contains `OnboardEU`. If `-DataRoot` is omitted, the script asks for it when it cannot find the input file. The script creates local Airflow secrets, builds the Airflow image with its Python and Java dependencies, downloads the Superset Compose files, then starts Kafka, Spark streaming, Airflow, and Superset. First startup downloads/builds several large images and can take a while.
+The script uses the included sample by default. Pass `-DataRoot "D:\IOT Sensor"` if your HDF5 files are stored elsewhere. It creates local Airflow secrets, builds the Airflow image with its Python and Java dependencies, downloads the Superset Compose files, then starts Kafka, Spark streaming, Airflow, and Superset. First startup downloads/builds several large images and can take a while.
 
 When startup finishes:
 

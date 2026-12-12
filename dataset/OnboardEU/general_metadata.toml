@@ -1,0 +1,51 @@
+[unixtime_seconds]
+quantity = "absolute timestamps"
+unit = "s"
+
+[time_seconds]
+quantity = "relative timestamps"
+unit = "s"
+
+[left_acc_vz]
+quantity = "acceleration"
+unit = "m/s^2"
+axis = "vertical"
+reference_frame = "vehicle"
+
+[right_acc_vz]
+quantity = "acceleration"
+unit = "m/s^2"
+axis = "vertical"
+reference_frame = "vehicle"
+
+[left_acc_vx]
+quantity = "acceleration"
+unit = "m/s^2"
+axis = "longitudinal"
+reference_frame = "vehicle"
+
+[right_acc_vx]
+quantity = "acceleration"
+unit = "m/s^2"
+axis = "longitudinal"
+reference_frame = "vehicle"
+
+[left_acc_vy]
+quantity = "acceleration"
+unit = "m/s^2"
+axis = "lateral"
+reference_frame = "vehicle"
+
+[right_acc_vy]
+quantity = "acceleration"
+unit = "m/s^2"
+axis = "lateral"
+reference_frame = "vehicle"
+
+[speed]
+quantity = "speed"
+unit = "m/s"
+
+[distance]
+quantity = "distance"
+unit = "m"

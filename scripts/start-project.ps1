@@ -135,6 +135,8 @@ if (-not $DataRoot -or -not (Test-Path -LiteralPath (Join-Path $DataRoot $datase
     $defaultDataRoot = "D:\IOT Sensor"
     if (Test-Path -LiteralPath (Join-Path $defaultDataRoot $datasetRelativePath) -PathType Leaf) {
         $DataRoot = $defaultDataRoot
+    } elseif (Test-Path -LiteralPath (Join-Path $projectRoot "dataset\$datasetRelativePath") -PathType Leaf) {
+        $DataRoot = Join-Path $projectRoot "dataset"
     } else {
         $DataRoot = Read-Host "Enter the folder that contains OnboardEU\Y617_3285050.h5"
     }

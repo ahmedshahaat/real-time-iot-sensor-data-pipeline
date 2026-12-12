@@ -30,3 +30,13 @@ __pycache__/
 
 # Local backup copies
 *.codex.bak
+
+# Keep the small public HDF5 sample used by the default pipeline; ignore other local data.
+/dataset/*
+!/dataset/OnboardEU/
+/dataset/OnboardEU/*
+!/dataset/OnboardEU/dataset_overview.csv
+!/dataset/OnboardEU/general_metadata.toml
+!/dataset/OnboardEU/license.txt
+!/dataset/OnboardEU/README.md
+!/dataset/OnboardEU/Y617_3285050.h5
