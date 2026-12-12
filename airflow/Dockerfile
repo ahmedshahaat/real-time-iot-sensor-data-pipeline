@@ -5,7 +5,7 @@ COPY requirements.txt /tmp/requirements.txt
 
 USER root
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends openjdk-17-jre-headless \
+    && apt-get install -y --no-install-recommends openjdk-21-jdk-headless \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 

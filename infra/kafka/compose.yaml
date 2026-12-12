@@ -32,16 +32,36 @@ services:
       timeout: 5s
       retries: 12
 
+  init-topic:
+    image: apache/kafka:4.4.0
+    depends_on:
+      broker:
+        condition: service_healthy
+    command:
+      - /opt/kafka/bin/kafka-topics.sh
+      - --create
+      - --if-not-exists
+      - --topic
+      - sensor.raw
+      - --partitions
+      - "1"
+      - --replication-factor
+      - "1"
+      - --bootstrap-server
+      - iot-kafka:19092
+    networks:
+      - airflow
+    restart: "no"
+
   spark-stream:
     image: apache/spark:4.3.0-scala2.13-java17-python3-ubuntu
     container_name: iot-spark-stream
     restart: unless-stopped
     working_dir: /opt/iot-pipeline
     command:
-      - /opt/spark/bin/spark-submit
-      - --packages
-      - org.apache.spark:spark-sql-kafka-0-10_2.13:4.3.0
-      - src/streaming/spark_kafka_native_pipeline.py
+      - /bin/bash
+      - -lc
+      - mkdir -p /tmp/spark-ivy/cache /tmp/spark-ivy/jars && exec /opt/spark/bin/spark-submit --conf spark.jars.ivy=/tmp/spark-ivy --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.3.0 src/streaming/spark_kafka_native_pipeline.py
     environment:
       KAFKA_BOOTSTRAP_SERVERS: iot-kafka:19092
     volumes:
@@ -49,8 +69,8 @@ services:
         source: "${IOT_PROJECT_ROOT:?Set IOT_PROJECT_ROOT in airflow/.env}"
         target: /opt/iot-pipeline
     depends_on:
-      broker:
-        condition: service_healthy
+      init-topic:
+        condition: service_completed_successfully
     networks:
       - airflow
 

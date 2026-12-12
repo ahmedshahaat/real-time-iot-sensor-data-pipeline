@@ -130,24 +130,6 @@ services:
       start_period: 30s
     restart: always
 
-  spark-stream:
-    image: apache/spark:4.3.0-scala2.13-java17-python3-ubuntu
-    working_dir: /opt/spark/work-dir
-    environment:
-      KAFKA_BOOTSTRAP_SERVERS: iot-kafka:19092
-    volumes:
-      - type: bind
-        source: "${IOT_PROJECT_ROOT:?Set IOT_PROJECT_ROOT in airflow/.env}"
-        target: /opt/spark/work-dir
-    command:
-      - /opt/spark/bin/spark-submit
-      - --conf
-      - spark.jars.ivy=/tmp/.ivy2.5.2
-      - --packages
-      - org.apache.spark:spark-sql-kafka-0-10_2.13:4.3.0
-      - src/streaming/spark_kafka_native_pipeline.py
-    restart: unless-stopped
-
   airflow-apiserver:
     <<: *airflow-common
     command: api-server
